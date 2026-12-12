@@ -125,6 +125,7 @@
         mirrorToGroup: false,      /* personal points also feed the shared pot */
         weekStart: 0,
         movieDay: 6,
+        bookDay: 5,               /* Friday: the book and the mattresses */
         translate: true,
         /* the bank */
         currency: "ILS",
@@ -139,6 +140,7 @@
       ledger: [],
       claims: [],
       movieNights: [],
+      weekends: [],
       redemptions: [],
       money: [],
       deposits: [],
@@ -179,6 +181,7 @@
   function migrate(s) {
     if (!s.claims) s.claims = [];
     if (!s.movieNights) s.movieNights = [];
+    if (!s.weekends) s.weekends = [];
     if (!s.rewards) s.rewards = defaultRewards();
     if (!s.redemptions) s.redemptions = [];
     if (!s.deleted) s.deleted = {};
@@ -225,6 +228,7 @@
     }
     if (!s.categories || !s.categories.length) s.categories = defaultCategories();
     if (s.settings && s.settings.movieDay === undefined) s.settings.movieDay = 6;
+    if (s.settings && s.settings.bookDay === undefined) s.settings.bookDay = 5;
     if (s.settings && s.settings.weekStart === undefined) s.settings.weekStart = 0;
     if (s.settings && s.settings.translate === undefined) s.settings.translate = true;
     var fallback = (s.settings && s.settings.lang) || "en";
@@ -878,6 +882,103 @@
     return entry;
   }
 
+  /* ================= the weekend table =================
+
+     One record per weekend, keyed by the Friday. It holds what happened on the
+     Friday — who chose the book, and which mattress on the floor each child
+     slept on — and is read alongside the Saturday film, which already lives in
+     movieNights and keeps its own prize flow. Joining the two on the way out
+     rather than merging the records means no family's film history has to be
+     migrated, and a weekend with only a film still shows up in the table. */
+
+  function weekendList() { return (state.weekends = state.weekends || []); }
+
+  function bookDay() {
+    var d = state.settings && state.settings.bookDay;
+    return d === undefined ? 5 : num(d);
+  }
+  function isBookDay() { return new Date().getDay() === bookDay(); }
+
+  /* The Friday a given day belongs to: that day if it is one, otherwise the
+     one before it. Dates are handled as day keys throughout, so a weekend does
+     not move when somebody opens the app in another timezone. */
+  function weekendKey(when) {
+    var d = when ? new Date(when) : new Date();
+    var back = (d.getDay() - bookDay() + 7) % 7;
+    d.setDate(d.getDate() - back);
+    return dayKey(d);
+  }
+
+  function weekend(date) {
+    var key = date || weekendKey();
+    return weekendList().filter(function (w) { return w.date === key; })[0] || null;
+  }
+
+  /* How many mattresses there are to go round. One per child unless a family
+     says otherwise — a cot that two share, or a spare. */
+  function bedCount() {
+    var set = num(state.settings.bedCount);
+    return set > 0 ? set : Math.max(1, state.children.length);
+  }
+
+  function saveWeekend(data) {
+    var key = data.date || weekendKey();
+    var existing = weekend(key);
+    var w = existing || { id: uid("wkd"), date: key, ts: now() };
+    w.bookBy = data.bookBy || "";
+    w.book = data.book || "";
+    w.beds = data.beds || {};
+    w.note = data.note || "";
+    w.by = data.by || w.by || null;
+    w.ts = now();
+    if (w.book) stamp(w, "book");
+    if (!existing) weekendList().push(w);
+    save();
+    return w;
+  }
+  function deleteWeekend(date) {
+    var w = weekend(date);
+    if (!w) return;
+    forget(w.id);
+    state.weekends = weekendList().filter(function (x) { return x.id !== w.id; });
+    save();
+  }
+
+  /* One row per weekend, newest first, carrying whichever of the two halves
+     exist. A film is matched to the Friday it followed, so a Saturday night
+     lands on the same row as that Friday's book and mattresses. */
+  function weekendRows(limit) {
+    var rows = {};
+    weekendList().forEach(function (w) {
+      rows[w.date] = { date: w.date, weekend: w, movie: null };
+    });
+    (state.movieNights || []).forEach(function (m) {
+      var key = weekendKey(m.date || m.ts);
+      if (!rows[key]) rows[key] = { date: key, weekend: null, movie: null };
+      /* Should two films somehow share a weekend, the later one is the one the
+         family will remember. */
+      if (!rows[key].movie || m.ts > rows[key].movie.ts) rows[key].movie = m;
+    });
+    var out = Object.keys(rows).map(function (k) { return rows[k]; })
+      .sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+    return limit ? out.slice(0, limit) : out;
+  }
+
+  /* Which child is on each mattress, in order from the sofa to the television,
+     so a reader never has to work the ordering out from an object. */
+  function bedsInOrder(w) {
+    var beds = (w && w.beds) || {};
+    var out = [];
+    for (var slot = 1; slot <= bedCount(); slot++) {
+      var who = null;
+      Object.keys(beds).forEach(function (childId) {
+        if (num(beds[childId]) === slot && child(childId)) who = child(childId);
+      });
+      out.push({ slot: slot, child: who });
+    }
+    return out;
+  }
+
   function recordMovieNight(winnerId, movie, note, byParentId) {
     var entry = {
       id: uid("mov"), ts: now(), date: dayKey(),
@@ -1452,6 +1553,9 @@
     claimReward: claimReward, rewardClaimFor: rewardClaimFor,
     goalProgress: goalProgress, redeem: redeem,
     recordMovieNight: recordMovieNight, movieNightToday: movieNightToday, isMovieDay: isMovieDay,
+    weekend: weekend, weekends: weekendList, saveWeekend: saveWeekend, deleteWeekend: deleteWeekend,
+    weekendRows: weekendRows, weekendKey: weekendKey, isBookDay: isBookDay,
+    bedCount: bedCount, bedsInOrder: bedsInOrder,
     addListItem: addListItem, updateListItem: updateListItem,
     removeListItem: removeListItem, moveListItem: moveListItem,
     setSession: setSession, getSession: getSession, clearSession: clearSession,

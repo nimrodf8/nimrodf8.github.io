@@ -206,13 +206,11 @@
               : t("rewards.short", { n: U.iso(gp.missing) })) + "</small>") +
       "</div>";
 
-    html += '<div class="section-title">' + esc(t("movie.history")) + "</div>" +
-      '<div class="card">' + (s.movieNights.length
-        ? s.movieNights.slice(0, 8).map(function (m) {
-            return '<div class="kv"><span class="k">' + esc(U.fmtDate(m.ts)) + "</span><span>🍿 " +
-              esc(m.movie) + " · " + esc(nameOf(m.winnerId)) + "</span></div>";
-          }).join("")
-        : U.emptyState(t("movie.empty"), "🍿", t("empty.movie"))) + "</div>";
+    /* The film history used to stand alone here. The weekend table carries it
+       now, beside the Friday book and who slept on which mattress, so the
+       whole weekend reads as one row. Read-only: children do not write it. */
+    html += '<div class="section-title">' + esc(t("wk.table")) + "</div>" +
+      global.ParentView.weekendTable(8, false);
 
     html += '<div class="section-title">' + esc(t("rewards.history")) + "</div>" +
       '<div class="card">' + (s.redemptions.length

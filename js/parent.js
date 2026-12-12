@@ -41,6 +41,11 @@
 
     html += movieCard();
 
+    html += '<div class="section-title">' + esc(t("wk.table")) +
+      '<button class="btn small" data-act="p.weekend">' +
+      esc(S.weekend() ? t("wk.edit") : t("wk.record")) + "</button></div>" +
+      weekendTable(4, true);
+
     html += '<div class="section-title">' + esc(t("dash.standings")) + "</div>";
     html += '<div class="card flush">' + (rows.length
       ? '<ul class="list">' + rows.map(function (r, i) {
@@ -103,6 +108,151 @@
     var custom = (S.get().settings.weeklyPrize || "").trim();
     return custom || t("movie.prizeDefault");
   }
+
+
+  /* ================= the weekend table =================
+     Shown to parents here and to children on their group page. One row per
+     weekend: the Friday's book and mattresses beside the Saturday film. */
+
+  function weekendTable(limit, canEdit) {
+    var rows = S.weekendRows(limit || 8);
+    if (!rows.length) {
+      return U.emptyState(t("wk.empty"), "\u{1F4D6}", t("wk.emptyHint"),
+        canEdit ? '<button class="btn small" data-act="p.weekend">' + esc(t("wk.record")) + "</button>" : "");
+    }
+    return '<div class="card flush">' + rows.map(function (r) {
+      return weekendRow(r, canEdit);
+    }).join("") + "</div>";
+  }
+
+  function weekendRow(r, canEdit) {
+    var w = r.weekend, m = r.movie;
+    var beds = w ? S.bedsInOrder(w).filter(function (b) { return b.child; }) : [];
+
+    return '<div class="wk-row">' +
+      '<div class="row between nowrap">' +
+        "<strong>" + esc(t("wk.weekendOf", { d: U.fmtDate(r.date) })) + "</strong>" +
+        (canEdit
+          ? '<button class="icon-btn" data-act="p.weekend" data-date="' + r.date + '">✏️</button>'
+          : "") +
+      "</div>" +
+
+      '<div class="wk-line"><span class="wk-ic">\u{1F4D6}</span><span class="grow">' +
+        (w && (w.book || w.bookBy)
+          ? (w.book ? "<strong>" + U.trHtml(w, "book") + "</strong>" : "<em>" + esc(t("wk.noBook")) + "</em>") +
+            (w.bookBy && S.child(w.bookBy) ? " · " + U.name(S.child(w.bookBy)) : "")
+          : '<span class="muted">' + esc(t("wk.noBook")) + "</span>") + "</span></div>" +
+
+      '<div class="wk-line"><span class="wk-ic">\u{1F37F}</span><span class="grow">' +
+        (m
+          ? "<strong>" + esc(m.movie) + "</strong>" +
+            (S.child(m.winnerId) ? " · " + U.name(S.child(m.winnerId)) : "")
+          : '<span class="muted">' + esc(t("wk.noFilm")) + "</span>") + "</span></div>" +
+
+      '<div class="wk-line"><span class="wk-ic">\u{1F6CF}️</span><span class="grow">' +
+        (beds.length
+          ? '<span class="wk-beds">' + beds.map(function (b) {
+              return '<span class="wk-bed" style="--kid:' + S.childColor(b.child) + '">' +
+                '<b>' + b.slot + "</b> " + U.name(b.child) + "</span>";
+            }).join("") + "</span>"
+          : '<span class="muted">' + esc(t("wk.noBeds")) + "</span>") + "</span></div>" +
+    "</div>";
+  }
+
+  /* ---- writing one down ---- */
+
+  var weekendDraft = null;
+
+  function weekendDialog(date) {
+    var s = S.get();
+    var key = date || S.weekendKey();
+    var existing = S.weekend(key);
+    weekendDraft = {
+      date: key,
+      bookBy: existing ? existing.bookBy || "" : "",
+      beds: existing && existing.beds ? S.clone(existing.beds) : {}
+    };
+    var slots = [];
+    for (var i = 1; i <= S.bedCount(); i++) slots.push(i);
+
+    U.modal(t("wk.weekendOf", { d: U.fmtDate(key) }),
+      '<form data-act="p.weekendSave" data-date="' + key + '">' +
+        '<div class="field"><span class="field-label">\u{1F4D6} ' + esc(t("wk.bookChooser")) + "</span>" +
+          '<div class="chips" id="wkBookRow">' +
+            '<button type="button" class="chip' + (weekendDraft.bookBy ? "" : " on") +
+              '" data-act="p.weekendBook" data-id="">' + esc(t("wk.pickChild")) + "</button>" +
+            s.children.map(function (c) {
+              return '<button type="button" class="chip' + (weekendDraft.bookBy === c.id ? " on" : "") +
+                '" data-act="p.weekendBook" data-id="' + c.id + '">' + U.name(c) + "</button>";
+            }).join("") + "</div></div>" +
+
+        '<div class="field"><label for="wkBook">' + esc(t("wk.bookName")) + "</label>" +
+          '<input id="wkBook" type="text" value="' + esc(existing ? existing.book || "" : "") + '"></div>' +
+
+        '<div class="field"><span class="field-label">\u{1F6CF}️ ' + esc(t("wk.beds")) + "</span>" +
+          '<div class="hint mb">' + esc(t("wk.bedsHint")) + "</div>" +
+          '<div class="bed-strip"><span>' + esc(t("wk.bedSofa")) + "</span>" +
+            '<span class="bed-arrow">→</span><span>' + esc(t("wk.bedTv")) + "</span></div>" +
+          '<div class="stack" id="wkBeds">' + s.children.map(function (c) {
+            return '<div class="row tight nowrap">' +
+              U.childAvatar(c, 30) + '<span style="min-width:4.5em">' + U.name(c) + "</span>" +
+              '<div class="chips grow" data-child="' + c.id + '">' + slots.map(function (n) {
+                return '<button type="button" class="chip' +
+                  (S.num(weekendDraft.beds[c.id]) === n ? " on" : "") +
+                  '" data-act="p.weekendBed" data-id="' + c.id + '" data-slot="' + n + '">' + n + "</button>";
+              }).join("") + "</div></div>";
+          }).join("") + "</div></div>" +
+
+        '<button class="btn block" type="submit">' + esc(t("common.save")) + "</button>" +
+        (existing
+          ? '<button type="button" class="btn ghost block mt" data-act="p.weekendClear" data-date="' +
+            key + '">' + esc(t("wk.clear")) + "</button>"
+          : "") +
+      "</form>");
+  }
+
+  U.on("p.weekend", function (d) { weekendDialog(d.date); });
+  U.on("p.weekendBook", function (d) {
+    weekendDraft.bookBy = d.id || "";
+    U.els("#wkBookRow .chip").forEach(function (b) {
+      b.classList.toggle("on", (b.dataset.id || "") === weekendDraft.bookBy);
+    });
+  });
+  /* Two children cannot share a mattress, so taking one that is already
+     somebody's swaps the pair rather than leaving the floor plan impossible. */
+  U.on("p.weekendBed", function (d) {
+    var slot = S.num(d.slot);
+    var beds = weekendDraft.beds;
+    if (S.num(beds[d.id]) === slot) { delete beds[d.id]; }
+    else {
+      var displaced = Object.keys(beds).filter(function (k) { return S.num(beds[k]) === slot; })[0];
+      var had = beds[d.id];
+      if (displaced) { if (had) beds[displaced] = had; else delete beds[displaced]; }
+      beds[d.id] = slot;
+    }
+    U.els("#wkBeds .chip").forEach(function (b) {
+      b.classList.toggle("on", S.num(beds[b.dataset.id]) === S.num(b.dataset.slot));
+    });
+  });
+  U.on("p.weekendSave", function (d, form) {
+    S.saveWeekend({
+      date: d.date,
+      bookBy: weekendDraft.bookBy,
+      book: U.el("#wkBook", form).value.trim(),
+      beds: weekendDraft.beds,
+      by: me().id
+    });
+    U.closeModal();
+    U.toast(t("wk.saved"), "good");
+    global.App.refresh();
+  });
+  U.on("p.weekendClear", function (d) {
+    U.confirmDialog(t("wk.clearConfirm"), function () {
+      S.deleteWeekend(d.date);
+      U.toast(t("common.saved"), "good");
+      global.App.refresh();
+    });
+  });
 
   function birthdaysCard() {
     var s = S.get();
@@ -2096,6 +2246,7 @@
   global.ParentView = {
     render: render,
     accountCard: accountCard, depositsCard: depositsCard, moneyHistoryCard: moneyHistoryCard,
+    weekendTable: weekendTable,
     openDepositDialog: openDepositDialog, closeDepositNow: closeDepositNow,
     sourceChips: sourceChips
   };

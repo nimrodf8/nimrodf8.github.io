@@ -344,6 +344,29 @@ mean nothing. Money and interest rates are not, and the store keeps the two
 readers apart (`num` and `dec`) precisely because mixing them silently drops the
 cents.
 
+## The weekend table
+
+One row per weekend, shared with everyone: who chose Friday's book and which
+book it was, which mattress on the floor between the sofa and the television
+each child slept on, and Saturday's film with whoever picked it.
+
+The row is keyed to its Friday. Any day of that week resolves to the same
+Friday, so a weekend holds together whichever evening somebody opens the app,
+and a Saturday film is matched to the Friday it followed rather than starting a
+row of its own. A weekend with only a film still appears, so the film history
+that existed before this was added reads as part of the same table.
+
+The mattresses are numbered from the sofa towards the television, with both
+ends labelled, since a number on its own says nothing about the room. Two
+children cannot end up on one mattress: taking one that is already somebody's
+swaps the pair rather than leaving an impossible floor plan, and tapping the
+mattress a child is already on takes them off it.
+
+Only a parent writes it, like everything else in the app; children read it on
+their group page. The Friday half is stored as its own record and the Saturday
+film stays in `movieNights` with its own prize flow — joining the two on the way
+out meant no family's film history had to be migrated.
+
 ## Data, privacy and backups
 
 Everything is stored in `localStorage` under `familyPoints.v1` on that one

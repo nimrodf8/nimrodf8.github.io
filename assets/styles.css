@@ -551,3 +551,35 @@ nav.tabs .badge {
 }
 [data-long].held { transform: scale(.94); filter: brightness(1.15); }
 @media (prefers-reduced-motion: reduce) { [data-long].held { transform: none; } }
+
+/* ---------- the weekend table ----------
+   A row per weekend. Not a grid: three short lines stack on a phone where
+   columns would have to scroll sideways to be read at all. */
+.wk-row { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.wk-row:last-child { border-bottom: none; }
+.wk-row > .row { margin-bottom: 6px; }
+.wk-line { display: flex; gap: 8px; align-items: baseline; font-size: .9rem; padding: 2px 0; }
+.wk-ic { width: 1.3em; flex: 0 0 auto; text-align: center; }
+.wk-line .muted { font-size: .84rem; }
+
+.wk-beds { display: flex; flex-wrap: wrap; gap: 6px; }
+.wk-bed {
+  display: inline-flex; align-items: center; gap: 5px;
+  border-radius: 999px; padding: 2px 10px 2px 5px;
+  font-size: .8rem; font-weight: 600;
+  background: color-mix(in srgb, var(--kid) 16%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--kid) 45%, transparent);
+}
+/* The slot number leads, because the mattresses are read in order. */
+.wk-bed b {
+  display: grid; place-items: center; width: 18px; height: 18px;
+  border-radius: 50%; background: var(--kid); color: #fff; font-size: .7rem;
+}
+
+/* Which end of the room is which — the numbers mean nothing without it. */
+.bed-strip {
+  display: flex; align-items: center; gap: 8px; justify-content: space-between;
+  font-size: .74rem; color: var(--ink-soft); margin-bottom: 8px;
+  padding: 6px 10px; border-radius: 999px; background: var(--surface-2);
+}
+.bed-arrow { flex: 1; text-align: center; opacity: .6; }

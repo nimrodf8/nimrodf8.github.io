@@ -152,6 +152,10 @@
     out.rewards = unionById(base.rewards, other.rewards, gone);
     out.claims = mergeClaims(local.claims, remote.claims, gone);
     out.movieNights = unionById(base.movieNights, other.movieNights, gone);
+    /* A weekend record is edited rather than appended to — two parents may
+       both fill the same Friday in — so the later write wins, as it does for
+       children and deposits. */
+    out.weekends = unionById(base.weekends, other.weekends, gone);
     out.redemptions = unionById(base.redemptions, other.redemptions, gone);
     /* The money ledger merges exactly like the points one: append-only, keyed
        by id, so two phones banking at once end up with both rows and neither
