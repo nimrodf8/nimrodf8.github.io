@@ -41,10 +41,8 @@
 
     html += movieCard();
 
-    html += '<div class="section-title">' + esc(t("wk.table")) +
-      '<button class="btn small" data-act="p.weekend">' +
-      esc(S.weekend() ? t("wk.edit") : t("wk.record")) + "</button></div>" +
-      weekendTable(4, true);
+    html += '<div class="section-title">' + esc(t("wk.table")) + "</div>" +
+      weekendTable("p", true);
 
     html += '<div class="section-title">' + esc(t("dash.standings")) + "</div>";
     html += '<div class="card flush">' + (rows.length
@@ -104,16 +102,51 @@
      Shown to parents here and to children on their group page. One row per
      weekend: the Friday's book and mattresses beside the Saturday film. */
 
-  function weekendTable(limit, canEdit) {
-    var rows = S.weekendRows(limit || 8);
-    if (!rows.length) {
-      return U.emptyState(t("wk.empty"), "\u{1F4D6}", t("wk.emptyHint"),
-        canEdit ? '<button class="btn small" data-act="p.weekend">' + esc(t("wk.record")) + "</button>" : "");
-    }
-    return '<div class="card flush">' + rows.map(function (r) {
-      return weekendRow(r, canEdit);
-    }).join("") + "</div>";
+  /* One weekend at a time rather than a list: every week back to the first one
+     written down is reachable, and on a phone a single row is readable where
+     four stacked ones are a wall. The position is remembered per screen, so
+     stepping back and re-rendering does not jump home. */
+  var weekendAt = {};
+
+  function weekendTable(who, canEdit) {
+    var dates = S.weekendTimeline();
+    if (!dates.length) dates = [S.weekendKey()];
+    var i = Math.min(Math.max(0, weekendAt[who] || 0), dates.length - 1);
+    weekendAt[who] = i;
+
+    var date = dates[i];
+    var row = S.weekendRows().filter(function (r) { return r.date === date; })[0] ||
+      { date: date, weekend: null, movie: null };
+
+    /* Older is further down the list, later is further up. */
+    var older = i < dates.length - 1, later = i > 0;
+    return '<div class="card flush">' +
+      '<div class="wk-nav">' +
+        '<button class="icon-btn" data-act="' + who + '.wkStep" data-by="1"' +
+          (older ? "" : " disabled") + ' aria-label="' + esc(t("wk.older")) + '">\u2039</button>' +
+        '<div class="grow center"><strong>' + esc(t("wk.weekendOf", { d: U.fmtDate(date) })) + "</strong>" +
+          (i === 0 ? '<div class="wk-now">' + esc(t("wk.thisWeekend")) + "</div>" : "") + "</div>" +
+        '<button class="icon-btn" data-act="' + who + '.wkStep" data-by="-1"' +
+          (later ? "" : " disabled") + ' aria-label="' + esc(t("wk.newer")) + '">\u203A</button>' +
+      "</div>" +
+      weekendRow(row, canEdit) +
+      (later
+        ? '<button class="btn ghost small block" data-act="' + who + '.wkLatest">' +
+          esc(t("wk.latest")) + "</button>"
+        : "") +
+    "</div>";
   }
+
+  function stepWeekend(who, by) {
+    var dates = S.weekendTimeline();
+    var i = (weekendAt[who] || 0) + S.num(by);
+    weekendAt[who] = Math.min(Math.max(0, i), Math.max(0, dates.length - 1));
+    global.App.refresh();
+  }
+  U.on("p.wkStep", function (d) { stepWeekend("p", d.by); });
+  U.on("p.wkLatest", function () { weekendAt.p = 0; global.App.refresh(); });
+  U.on("c.wkStep", function (d) { stepWeekend("c", d.by); });
+  U.on("c.wkLatest", function () { weekendAt.c = 0; global.App.refresh(); });
 
   function weekendRow(r, canEdit) {
     var w = r.weekend, m = r.movie;
@@ -122,12 +155,10 @@
     /* Friday first, with the mattresses under it, because that is the evening
        anyone sleeps there; Saturday's film last. */
     return '<div class="wk-row">' +
-      '<div class="row between nowrap">' +
-        "<strong>" + esc(t("wk.weekendOf", { d: U.fmtDate(r.date) })) + "</strong>" +
-        (canEdit
-          ? '<button class="icon-btn" data-act="p.weekend" data-date="' + r.date + '">✏️</button>'
-          : "") +
-      "</div>" +
+      (canEdit
+        ? '<div class="row end"><button class="btn soft small" data-act="p.weekend" data-date="' +
+          r.date + '">✏️ ' + esc(w || m ? t("wk.edit") : t("wk.record")) + "</button></div>"
+        : "") +
 
       '<div class="wk-line"><span class="wk-ic">\u{1F3AC}</span><span class="grow">' +
         '<span class="wk-day">' + esc(t("wk.friFilm")) + "</span> " +
@@ -138,7 +169,7 @@
 
       '<div class="wk-line"><span class="wk-ic">\u{1F6CF}️</span><span class="grow">' +
         (beds.length
-          ? '<span class="wk-beds">' + beds.map(function (b) {
+          ? '<span class="wk-beds" dir="ltr">' + beds.map(function (b) {
               return '<span class="wk-bed" style="--kid:' + S.childColor(b.child) + '">' +
                 "<b>" + b.slot + "</b> " + U.name(b.child) + "</span>";
             }).join("") + "</span>"
@@ -157,16 +188,45 @@
 
   var weekendDraft = null;
 
+  /* Whether every arrangement has already come up, so the tip can say that the
+     suggestion is the least recently used rather than a brand new one. */
+  function allOrdersUsed(key) {
+    var kids = S.get().children.length;
+    if (!kids || kids > 6) return false;
+    var seen = {};
+    S.weekends().forEach(function (w) {
+      if (w.date === key || !w.beds) return;
+      var order = S.get().children.map(function (c) { return S.num(w.beds[c.id]); });
+      if (order.indexOf(0) === -1) seen[order.join(",")] = true;
+    });
+    var total = 1;
+    for (var n = 2; n <= kids; n++) total *= n;
+    return Object.keys(seen).length >= total;
+  }
+
+  function bedStrip() {
+    return '<div class="bed-strip"><span>' + esc(t("wk.bedLeft")) + "</span>" +
+      '<span class="bed-arrow">' + esc(t("wk.bedEnds")) + "</span>" +
+      "<span>" + esc(t("wk.bedRight")) + "</span></div>";
+  }
+
   function weekendDialog(date) {
     var s2 = S.get();
     var key = date || S.weekendKey();
     var existing = S.weekend(key);
     var sat = S.movieFor(key);
+    var beds = existing && existing.beds ? S.clone(existing.beds) : null;
+    /* Nothing written for this weekend yet: open on an order nobody has slept
+       in, so the floor does not quietly settle into the same row every week.
+       It is only filled into the form — a parent changes it or saves it. */
+    var suggested = !beds || !Object.keys(beds).length;
     weekendDraft = {
       date: key,
       friFilmBy: existing ? existing.friFilmBy || "" : "",
       satFilmBy: sat ? sat.winnerId || "" : "",
-      beds: existing && existing.beds ? S.clone(existing.beds) : {}
+      beds: suggested ? S.suggestBeds(key) : beds,
+      suggested: suggested,
+      allUsed: suggested && allOrdersUsed(key)
     };
     var slots = [];
     for (var i = 1; i <= S.bedCount(); i++) slots.push(i);
@@ -194,12 +254,17 @@
 
         '<div class="field"><span class="field-label">\u{1F6CF}️ ' + esc(t("wk.beds")) + "</span>" +
           '<div class="hint mb">' + esc(t("wk.bedsHint")) + "</div>" +
-          '<div class="bed-strip"><span>' + esc(t("wk.bedSofa")) + "</span>" +
-            '<span class="bed-arrow">→</span><span>' + esc(t("wk.bedTv")) + "</span></div>" +
+          bedStrip() +
+          (weekendDraft.suggested
+            ? '<div class="wk-tip">\u2728 ' +
+              esc(weekendDraft.allUsed ? t("wk.allUsed") : t("wk.suggested")) + " " +
+              '<button type="button" class="chip" data-act="p.weekendShuffle">' +
+              esc(t("wk.reshuffle")) + "</button></div>"
+            : "") +
           '<div class="stack" id="wkBeds">' + s2.children.map(function (c) {
             return '<div class="row tight nowrap">' +
               U.childAvatar(c, 30) + '<span style="min-width:4.5em">' + U.name(c) + "</span>" +
-              '<div class="chips grow">' + slots.map(function (n) {
+              '<div class="chips grow bed-row">' + slots.map(function (n) {
                 return '<button type="button" class="chip' +
                   (S.num(weekendDraft.beds[c.id]) === n ? " on" : "") +
                   '" data-act="p.weekendBed" data-id="' + c.id + '" data-slot="' + n + '">' + n + "</button>";
@@ -221,6 +286,12 @@
   }
 
   U.on("p.weekend", function (d) { weekendDialog(d.date); });
+  U.on("p.weekendShuffle", function () {
+    weekendDraft.beds = S.suggestBeds(weekendDraft.date, weekendDraft.beds);
+    U.els("#wkBeds .chip").forEach(function (b) {
+      b.classList.toggle("on", S.num(weekendDraft.beds[b.dataset.id]) === S.num(b.dataset.slot));
+    });
+  });
   U.on("p.weekendWho", function (d) {
     var field = d.which === "Sat" ? "satFilmBy" : "friFilmBy";
     weekendDraft[field] = d.id || "";

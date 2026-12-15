@@ -1026,6 +1026,95 @@
     return limit ? out.slice(0, limit) : out;
   }
 
+  /* Every weekend that can be looked at: back from this one to the earliest
+     written down, a week at a time, newest first. Weeks nobody filled in are
+     included so a missed Friday can still be reached and written up. */
+  function weekendTimeline() {
+    var here = weekendKey();
+    var rows = weekendRows();
+    var earliest = rows.length ? rows[rows.length - 1].date : here;
+    if (earliest > here) earliest = here;
+    var out = [], cursor = new Date(here), guard = 0;
+    while (dayKey(cursor) >= earliest && guard++ < 520) {
+      out.push(dayKey(cursor));
+      cursor.setDate(cursor.getDate() - 7);
+    }
+    return out;
+  }
+
+  /* An order nobody has slept in yet.
+
+     With a handful of children every arrangement can be listed, so the pick is
+     one that has never come up; once they have all been used it is whichever
+     has gone longest without. Beyond six children the list of arrangements is
+     too long to walk, so it shuffles instead and only insists on differing from
+     last week. The result is a suggestion, filled into the dialog for a parent
+     to accept or change — nothing is stored until they save. */
+  function suggestBeds(forDate, avoid) {
+    var kids = state.children.slice();
+    if (!kids.length) return {};
+
+    /* What has been slept in before, newest first. */
+    var past = weekendList()
+      .filter(function (w) { return w.date !== forDate && w.beds && Object.keys(w.beds).length; })
+      .sort(function (a, b) { return a.date < b.date ? 1 : -1; })
+      .map(function (w) { return orderKey(w.beds, kids); })
+      .filter(function (k) { return k; });
+
+    function orderKey(beds, list) {
+      var slots = [];
+      list.forEach(function (c) {
+        var n = num(beds[c.id]);
+        if (n) slots.push(n + ":" + c.id);
+      });
+      if (slots.length !== list.length) return null;   // a partial week tells us nothing
+      return slots.sort().join("|");
+    }
+    function asBeds(arrangement) {
+      var out = {};
+      arrangement.forEach(function (c, i) { out[c.id] = i + 1; });
+      return out;
+    }
+
+    if (kids.length > 6) {
+      var tries = 0, shuffled, key;
+      var avoidBig = avoid && Object.keys(avoid).length ? orderKey(avoid, kids) : null;
+      do {
+        shuffled = kids.slice().sort(function () { return Math.random() - 0.5; });
+        key = orderKey(asBeds(shuffled), kids);
+      } while ((key === past[0] || key === avoidBig) && tries++ < 30);
+      return asBeds(shuffled);
+    }
+
+    var all = [];
+    (function permute(left, taken) {
+      if (!left.length) { all.push(taken); return; }
+      left.forEach(function (c, i) {
+        permute(left.slice(0, i).concat(left.slice(i + 1)), taken.concat([c]));
+      });
+    })(kids, []);
+
+    var avoidKey = avoid && Object.keys(avoid).length ? orderKey(avoid, kids) : null;
+    var fresh = all.filter(function (a) { return past.indexOf(orderKey(asBeds(a), kids)) === -1; });
+    if (fresh.length) {
+      /* Asking again should actually change something. Only when the one on
+         screen is the single unused arrangement left is it offered back. */
+      var other = fresh.filter(function (a) { return orderKey(asBeds(a), kids) !== avoidKey; });
+      var pool = other.length ? other : fresh;
+      return asBeds(pool[Math.floor(Math.random() * pool.length)]);
+    }
+
+    /* All of them have been used: take whichever was used longest ago. */
+    var pool2 = all.filter(function (a) { return orderKey(asBeds(a), kids) !== avoidKey; });
+    if (!pool2.length) pool2 = all;
+    var oldest = null, oldestAt = -1;
+    pool2.forEach(function (a) {
+      var at = past.indexOf(orderKey(asBeds(a), kids));
+      if (at > oldestAt) { oldestAt = at; oldest = a; }
+    });
+    return asBeds(oldest || pool2[0]);
+  }
+
   /* Which child is on each mattress, in order from the sofa to the television,
      so a reader never has to work the ordering out from an object. */
   function bedsInOrder(w) {
@@ -1618,6 +1707,7 @@
     weekend: weekend, weekends: weekendList, saveWeekend: saveWeekend, deleteWeekend: deleteWeekend,
     weekendRows: weekendRows, weekendKey: weekendKey, satKey: satKey,
     isWeekendDay: isWeekendDay, movieFor: movieFor,
+    weekendTimeline: weekendTimeline, suggestBeds: suggestBeds,
     bedCount: bedCount, bedsInOrder: bedsInOrder,
     addListItem: addListItem, updateListItem: updateListItem,
     removeListItem: removeListItem, moveListItem: moveListItem,

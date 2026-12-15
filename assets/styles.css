@@ -594,3 +594,35 @@ nav.tabs .badge {
   margin: 18px 0 2px; padding-top: 12px; border-top: 1px solid var(--line);
 }
 .wk-head:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+
+/* ---------- browsing weekends ---------- */
+.wk-nav {
+  display: flex; align-items: center; gap: 6px;
+  padding: 10px 10px 4px; border-bottom: 1px solid var(--line);
+}
+.wk-nav .icon-btn { font-size: 1.5rem; line-height: 1; }
+.wk-nav .icon-btn[disabled] { opacity: .25; pointer-events: none; }
+.wk-now { font-size: .7rem; color: var(--brand); font-weight: 700; }
+
+/* The mattresses are a row in a real room, so they are pinned left-to-right in
+   every language: in a right-to-left page the same data would otherwise point
+   at the opposite wall. */
+.bed-strip, .bed-row, .wk-beds { direction: ltr; }
+.bed-strip > span:first-child, .bed-strip > span:last-child {
+  font-weight: 800; color: var(--ink); min-width: 1.4em; text-align: center;
+}
+/* The strip is pinned left-to-right so L and R land on the right walls, but
+   the sentence between them is a sentence: let it take its own direction, or a
+   Hebrew full stop ends up at the wrong end of it. */
+.bed-arrow {
+  flex: 1; text-align: center; opacity: .75; font-size: .72rem;
+  unicode-bidi: plaintext;
+}
+
+.wk-tip {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  background: var(--brand-soft); color: var(--brand);
+  border-radius: var(--radius-sm); padding: 8px 10px;
+  font-size: .8rem; font-weight: 600; margin-bottom: 10px;
+}
+.wk-tip .chip { background: var(--surface); border-color: var(--brand); color: var(--brand); }

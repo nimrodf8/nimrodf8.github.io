@@ -210,7 +210,7 @@
        now, beside the Friday book and who slept on which mattress, so the
        whole weekend reads as one row. Read-only: children do not write it. */
     html += '<div class="section-title">' + esc(t("wk.table")) + "</div>" +
-      global.ParentView.weekendTable(8, false);
+      global.ParentView.weekendTable("c", false);
 
     html += '<div class="section-title">' + esc(t("rewards.history")) + "</div>" +
       '<div class="card">' + (s.redemptions.length

@@ -357,10 +357,25 @@ key, so a weekend holds together whichever evening somebody opens the app and in
 whatever timezone. A Saturday with no Friday written down still gets a row, so
 film history from before this existed reads as part of the same table.
 
-The mattresses are numbered from the sofa towards the television, with both ends
-labelled, since a number alone says nothing about the room. Two children cannot
-end up on one mattress: taking one that is already somebody's swaps the pair,
-and tapping the mattress a child is already on takes them off it.
+The mattresses run left to right with the ends marked **L** and **R**. That row
+is pinned left-to-right in every language: a right-to-left page would otherwise
+flip it, and the same record would point at the opposite wall depending on who
+was reading. Mattress 1 is always the one on the left.
+
+Two children cannot end up on one mattress: taking one that is already
+somebody's swaps the pair, and tapping the mattress a child is already on takes
+them off it.
+
+**A weekend nobody has filled in opens on an order nobody has slept in.** With a
+handful of children every arrangement can be listed, so the suggestion is one
+that has never come up; once they have all been used it is whichever has gone
+longest without, and the tip says so. "Another order" gives a genuinely
+different one until the unused arrangements run out. Nothing is stored until a
+parent saves, and a weekend already written is opened exactly as it stands.
+
+**One weekend at a time, with arrows.** Every week back to the first one written
+down is reachable, including ones nobody filled in, so a missed Friday can still
+be written up. Children can browse it too; they just cannot write in it.
 
 Only a parent writes it; children read it on their group page. The Friday half
 is its own record. The Saturday film stays in `movieNights`, where the weekly
