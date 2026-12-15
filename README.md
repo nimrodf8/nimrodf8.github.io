@@ -346,26 +346,32 @@ cents.
 
 ## The weekend table
 
-One row per weekend, shared with everyone: who chose Friday's book and which
-book it was, which mattress on the floor between the sofa and the television
-each child slept on, and Saturday's film with whoever picked it.
+One row per weekend, shared with everyone, carrying both evenings:
 
-The row is keyed to its Friday. Any day of that week resolves to the same
-Friday, so a weekend holds together whichever evening somebody opens the app,
-and a Saturday film is matched to the Friday it followed rather than starting a
-row of its own. A weekend with only a film still appears, so the film history
-that existed before this was added reads as part of the same table.
+- **Friday** — a film, whoever chose it, and which mattress on the floor between
+  the sofa and the television each child slept on
+- **Saturday** — a film and whoever chose it; nobody sleeps there
 
-The mattresses are numbered from the sofa towards the television, with both
-ends labelled, since a number on its own says nothing about the room. Two
-children cannot end up on one mattress: taking one that is already somebody's
-swaps the pair rather than leaving an impossible floor plan, and tapping the
-mattress a child is already on takes them off it.
+The row is keyed to its Friday, and any day of that week resolves to the same
+key, so a weekend holds together whichever evening somebody opens the app and in
+whatever timezone. A Saturday with no Friday written down still gets a row, so
+film history from before this existed reads as part of the same table.
 
-Only a parent writes it, like everything else in the app; children read it on
-their group page. The Friday half is stored as its own record and the Saturday
-film stays in `movieNights` with its own prize flow — joining the two on the way
-out meant no family's film history had to be migrated.
+The mattresses are numbered from the sofa towards the television, with both ends
+labelled, since a number alone says nothing about the room. Two children cannot
+end up on one mattress: taking one that is already somebody's swaps the pair,
+and tapping the mattress a child is already on takes them off it.
+
+Only a parent writes it; children read it on their group page. The Friday half
+is its own record. The Saturday film stays in `movieNights`, where the weekly
+winner's prize already writes it, and this dialog edits that record rather than
+keeping a second copy — so the two paths cannot disagree about what was watched.
+Clearing a weekend only removes a film this dialog wrote; one recorded through
+the prize is left alone.
+
+The dashboard's film card is now only about tonight — the winner and their pick.
+Its list of past films moved into the table, where each one sits beside the
+Friday it belongs to.
 
 ## Data, privacy and backups
 

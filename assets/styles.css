@@ -583,3 +583,14 @@ nav.tabs .badge {
   padding: 6px 10px; border-radius: 999px; background: var(--surface-2);
 }
 .bed-arrow { flex: 1; text-align: center; opacity: .6; }
+
+/* Which evening a line belongs to, so the two films are never confused. */
+.wk-day {
+  font-size: .72rem; font-weight: 800; letter-spacing: .04em;
+  color: var(--ink-soft); margin-inline-end: 2px;
+}
+.wk-head {
+  font-size: .82rem; font-weight: 800; color: var(--brand);
+  margin: 18px 0 2px; padding-top: 12px; border-top: 1px solid var(--line);
+}
+.wk-head:first-child { margin-top: 0; padding-top: 0; border-top: none; }

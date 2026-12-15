@@ -582,6 +582,17 @@ nav.tabs .badge {
 }
 .bed-arrow { flex: 1; text-align: center; opacity: .6; }
 
+/* Which evening a line belongs to, so the two films are never confused. */
+.wk-day {
+  font-size: .72rem; font-weight: 800; letter-spacing: .04em;
+  color: var(--ink-soft); margin-inline-end: 2px;
+}
+.wk-head {
+  font-size: .82rem; font-weight: 800; color: var(--brand);
+  margin: 18px 0 2px; padding-top: 12px; border-top: 1px solid var(--line);
+}
+.wk-head:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+
 </style>
 </head>
 <body>
@@ -1039,29 +1050,30 @@ nav.tabs .badge {
     "wk.table": "The weekend table",
     "wk.record": "Fill in this weekend",
     "wk.edit": "Change this weekend",
-    "wk.book": "Book",
-    "wk.bookChooser": "Who chose the book",
-    "wk.bookName": "Which book",
-    "wk.film": "Film",
-    "wk.filmChooser": "Who chose the film",
+    "wk.friFilm": "Friday",
+    "wk.friChooser": "Who chose Friday\u2019s film",
+    "wk.friName": "Which film",
+    "wk.satFilm": "Saturday",
+    "wk.satChooser": "Who chose Saturday\u2019s film",
+    "wk.satName": "Which film",
     "wk.beds": "Who slept where",
-    "wk.bedsHint": "The mattresses on the floor between the sofa and the television, numbered from the sofa.",
+    "wk.bedsHint": "Friday only \u2014 the mattresses on the floor between the sofa and the television, numbered from the sofa. Nobody sleeps there on Saturday.",
     "wk.bedSofa": "By the sofa",
     "wk.bedTv": "By the television",
     "wk.slot": "Mattress {n}",
     "wk.nobody": "Nobody yet",
-    "wk.noBook": "No book written down",
-    "wk.noFilm": "No film written down",
+    "wk.noFri": "No Friday film written down",
+    "wk.noSat": "No Saturday film written down",
     "wk.noBeds": "No mattresses written down",
     "wk.empty": "No weekend written down yet.",
-    "wk.emptyHint": "Each Friday, note who chose the book and which mattress everyone slept on. Saturday\u2019s film lands on the same row.",
+    "wk.emptyHint": "Both evenings on one row: Friday\u2019s film and who slept on which mattress, then Saturday\u2019s film.",
     "wk.weekendOf": "Weekend of {d}",
     "wk.thisWeekend": "This weekend",
     "wk.saved": "Written down.",
     "wk.pickChild": "Nobody",
     "wk.bedCount": "Mattresses on the floor",
     "wk.bedCountHint": "How many there are between the sofa and the television. Left empty, it follows the number of children.",
-    "wk.bookDay": "Book night",
+    "wk.fridayNight": "Friday night",
     "wk.clear": "Clear this weekend",
     "wk.clearConfirm": "Clear what is written down for this weekend?",
     "movie.history": "Past movie nights",
@@ -1608,29 +1620,30 @@ nav.tabs .badge {
     "wk.table": "De weekendtabel",
     "wk.record": "Dit weekend invullen",
     "wk.edit": "Dit weekend aanpassen",
-    "wk.book": "Boek",
-    "wk.bookChooser": "Wie het boek koos",
-    "wk.bookName": "Welk boek",
-    "wk.film": "Film",
-    "wk.filmChooser": "Wie de film koos",
+    "wk.friFilm": "Vrijdag",
+    "wk.friChooser": "Wie de film van vrijdag koos",
+    "wk.friName": "Welke film",
+    "wk.satFilm": "Zaterdag",
+    "wk.satChooser": "Wie de film van zaterdag koos",
+    "wk.satName": "Welke film",
     "wk.beds": "Wie waar sliep",
-    "wk.bedsHint": "De matrassen op de vloer tussen de bank en de televisie, geteld vanaf de bank.",
+    "wk.bedsHint": "Alleen vrijdag \u2014 de matrassen op de vloer tussen de bank en de televisie, geteld vanaf de bank. Op zaterdag slaapt er niemand.",
     "wk.bedSofa": "Bij de bank",
     "wk.bedTv": "Bij de televisie",
     "wk.slot": "Matras {n}",
     "wk.nobody": "Nog niemand",
-    "wk.noBook": "Geen boek genoteerd",
-    "wk.noFilm": "Geen film genoteerd",
+    "wk.noFri": "Geen film van vrijdag genoteerd",
+    "wk.noSat": "Geen film van zaterdag genoteerd",
     "wk.noBeds": "Geen matrassen genoteerd",
     "wk.empty": "Nog geen weekend genoteerd.",
-    "wk.emptyHint": "Noteer elke vrijdag wie het boek koos en op welk matras iedereen sliep. De film van zaterdag komt op dezelfde regel.",
+    "wk.emptyHint": "Beide avonden op \u00e9\u00e9n regel: de film van vrijdag en wie op welk matras sliep, en daarna de film van zaterdag.",
     "wk.weekendOf": "Weekend van {d}",
     "wk.thisWeekend": "Dit weekend",
     "wk.saved": "Genoteerd.",
     "wk.pickChild": "Niemand",
     "wk.bedCount": "Matrassen op de vloer",
     "wk.bedCountHint": "Hoeveel er tussen de bank en de televisie liggen. Leeg gelaten volgt het het aantal kinderen.",
-    "wk.bookDay": "Boekavond",
+    "wk.fridayNight": "Vrijdagavond",
     "wk.clear": "Dit weekend wissen",
     "wk.clearConfirm": "Wissen wat voor dit weekend genoteerd is?",
     "movie.history": "Eerdere filmavonden",
@@ -2177,29 +2190,30 @@ nav.tabs .badge {
     "wk.table": "טבלת סוף השבוע",
     "wk.record": "מילוי סוף השבוע",
     "wk.edit": "עריכת סוף השבוע",
-    "wk.book": "ספר",
-    "wk.bookChooser": "מי בחר את הספר",
-    "wk.bookName": "איזה ספר",
-    "wk.film": "סרט",
-    "wk.filmChooser": "מי בחר את הסרט",
+    "wk.friFilm": "שישי",
+    "wk.friChooser": "מי בחר את הסרט של שישי",
+    "wk.friName": "איזה סרט",
+    "wk.satFilm": "שבת",
+    "wk.satChooser": "מי בחר את הסרט של שבת",
+    "wk.satName": "איזה סרט",
     "wk.beds": "מי ישן איפה",
-    "wk.bedsHint": "המזרנים על הרצפה בין הספה לטלוויזיה, ממוספרים מהספה.",
+    "wk.bedsHint": "בשישי בלבד — המזרנים על הרצפה בין הספה לטלוויזיה, ממוספרים מהספה. בשבת אף אחד לא ישן שם.",
     "wk.bedSofa": "ליד הספה",
     "wk.bedTv": "ליד הטלוויזיה",
     "wk.slot": "מזרן {n}",
     "wk.nobody": "עדיין אף אחד",
-    "wk.noBook": "לא נרשם ספר",
-    "wk.noFilm": "לא נרשם סרט",
+    "wk.noFri": "לא נרשם סרט לשישי",
+    "wk.noSat": "לא נרשם סרט לשבת",
     "wk.noBeds": "לא נרשמו מזרנים",
     "wk.empty": "עדיין לא נרשם אף סוף שבוע.",
-    "wk.emptyHint": "בכל שישי רשמו מי בחר את הספר ועל איזה מזרן כל אחד ישן. הסרט של שבת ייכנס לאותה שורה.",
+    "wk.emptyHint": "שני הערבים בשורה אחת: הסרט של שישי ומי ישן על איזה מזרן, ואז הסרט של שבת.",
     "wk.weekendOf": "סוף השבוע של {d}",
     "wk.thisWeekend": "סוף השבוע הזה",
     "wk.saved": "נרשם.",
     "wk.pickChild": "אף אחד",
     "wk.bedCount": "מזרנים על הרצפה",
     "wk.bedCountHint": "כמה יש בין הספה לטלוויזיה. אם תשאירו ריק, זה יתאים את עצמו למספר הילדים.",
-    "wk.bookDay": "ערב הספר",
+    "wk.fridayNight": "ערב שישי",
     "wk.clear": "ניקוי סוף השבוע",
     "wk.clearConfirm": "למחוק את מה שנרשם לסוף השבוע הזה?",
     "movie.history": "ערבי סרט קודמים",
@@ -2652,7 +2666,7 @@ nav.tabs .badge {
         mirrorToGroup: false,      /* personal points also feed the shared pot */
         weekStart: 0,
         movieDay: 6,
-        bookDay: 5,               /* Friday: the book and the mattresses */
+        weekendDay: 5,            /* Friday: a film, and the mattresses */
         translate: true,
         /* the bank */
         currency: "ILS",
@@ -2709,6 +2723,13 @@ nav.tabs .badge {
     if (!s.claims) s.claims = [];
     if (!s.movieNights) s.movieNights = [];
     if (!s.weekends) s.weekends = [];
+    /* Friday's evening was first built as a book night, which was a
+       misreading: it is a film, like Saturday's. Anything written under the old
+       names moves across, and the mattresses are untouched either way. */
+    s.weekends.forEach(function (w) {
+      if (w.friFilm === undefined) { w.friFilm = w.book || ""; delete w.book; }
+      if (w.friFilmBy === undefined) { w.friFilmBy = w.bookBy || ""; delete w.bookBy; }
+    });
     if (!s.rewards) s.rewards = defaultRewards();
     if (!s.redemptions) s.redemptions = [];
     if (!s.deleted) s.deleted = {};
@@ -2755,7 +2776,10 @@ nav.tabs .badge {
     }
     if (!s.categories || !s.categories.length) s.categories = defaultCategories();
     if (s.settings && s.settings.movieDay === undefined) s.settings.movieDay = 6;
-    if (s.settings && s.settings.bookDay === undefined) s.settings.bookDay = 5;
+    if (s.settings && s.settings.weekendDay === undefined) {
+      s.settings.weekendDay = s.settings.bookDay === undefined ? 5 : num(s.settings.bookDay);
+    }
+    delete s.settings.bookDay;
     if (s.settings && s.settings.weekStart === undefined) s.settings.weekStart = 0;
     if (s.settings && s.settings.translate === undefined) s.settings.translate = true;
     var fallback = (s.settings && s.settings.lang) || "en";
@@ -3411,34 +3435,56 @@ nav.tabs .badge {
 
   /* ================= the weekend table =================
 
-     One record per weekend, keyed by the Friday. It holds what happened on the
-     Friday — who chose the book, and which mattress on the floor each child
-     slept on — and is read alongside the Saturday film, which already lives in
-     movieNights and keeps its own prize flow. Joining the two on the way out
-     rather than merging the records means no family's film history has to be
-     migrated, and a weekend with only a film still shows up in the table. */
+     One record per weekend, keyed by its Friday, holding both evenings:
+
+       Friday    a film, and which mattress on the floor between the sofa and
+                 the television each child slept on
+       Saturday  a film, and nobody sleeps there
+
+     The Friday half lives here. The Saturday film stays in movieNights, where
+     the weekly winner's prize already writes it, so the two paths cannot
+     disagree about what was watched — this one edits that record rather than
+     keeping a second copy of it. */
 
   function weekendList() { return (state.weekends = state.weekends || []); }
 
-  function bookDay() {
-    var d = state.settings && state.settings.bookDay;
+  /* The day a weekend is filed under. Friday by default: the evening with both
+     a film and the mattresses. */
+  function weekendDay() {
+    var d = state.settings && state.settings.weekendDay;
     return d === undefined ? 5 : num(d);
   }
-  function isBookDay() { return new Date().getDay() === bookDay(); }
+  function isWeekendDay() { return new Date().getDay() === weekendDay(); }
 
-  /* The Friday a given day belongs to: that day if it is one, otherwise the
-     one before it. Dates are handled as day keys throughout, so a weekend does
-     not move when somebody opens the app in another timezone. */
+  /* The Friday a given day belongs to: that day if it is one, otherwise the one
+     before it. Dates are day keys throughout, so a weekend does not move when
+     somebody opens the app in another timezone. */
   function weekendKey(when) {
     var d = when ? new Date(when) : new Date();
-    var back = (d.getDay() - bookDay() + 7) % 7;
+    var back = (d.getDay() - weekendDay() + 7) % 7;
     d.setDate(d.getDate() - back);
+    return dayKey(d);
+  }
+  /* The Saturday that follows it. */
+  function satKey(fridayKey) {
+    var d = new Date(fridayKey || weekendKey());
+    d.setDate(d.getDate() + 1);
     return dayKey(d);
   }
 
   function weekend(date) {
     var key = date || weekendKey();
     return weekendList().filter(function (w) { return w.date === key; })[0] || null;
+  }
+  /* Whatever was watched on that weekend's Saturday, however it was written. */
+  function movieFor(fridayKey) {
+    var sat = satKey(fridayKey);
+    var found = null;
+    (state.movieNights || []).forEach(function (m) {
+      if ((m.date || dayKey(m.ts)) !== sat) return;
+      if (!found || m.ts > found.ts) found = m;
+    });
+    return found;
   }
 
   /* How many mattresses there are to go round. One per child unless a family
@@ -3452,28 +3498,60 @@ nav.tabs .badge {
     var key = data.date || weekendKey();
     var existing = weekend(key);
     var w = existing || { id: uid("wkd"), date: key, ts: now() };
-    w.bookBy = data.bookBy || "";
-    w.book = data.book || "";
+    w.friFilmBy = data.friFilmBy || "";
+    w.friFilm = data.friFilm || "";
     w.beds = data.beds || {};
     w.note = data.note || "";
     w.by = data.by || w.by || null;
     w.ts = now();
-    if (w.book) stamp(w, "book");
+    if (w.friFilm) stamp(w, "friFilm");
     if (!existing) weekendList().push(w);
+
+    /* The Saturday film goes where the prize flow already puts it. An id
+       derived from the weekend means two phones filling the same Saturday in
+       write the same row, and the merge keeps one. */
+    var sat = movieFor(key);
+    var title = (data.satFilm || "").trim();
+    if (title || data.satFilmBy) {
+      if (sat) {
+        sat.movie = title;
+        sat.winnerId = data.satFilmBy || "";
+        sat.ts = now();
+      } else {
+        state.movieNights.unshift({
+          id: "mov_wk_" + key, ts: now(), date: satKey(key),
+          winnerId: data.satFilmBy || "", movie: title, note: "", by: data.by || null
+        });
+      }
+    } else if (sat && sat.id.indexOf("mov_wk_") === 0) {
+      /* Only ever clears the one this dialog wrote; a film recorded through the
+         prize flow is left alone. */
+      forget(sat.id);
+      state.movieNights = state.movieNights.filter(function (m) { return m.id !== sat.id; });
+    }
+
     save();
     return w;
   }
   function deleteWeekend(date) {
-    var w = weekend(date);
-    if (!w) return;
-    forget(w.id);
-    state.weekends = weekendList().filter(function (x) { return x.id !== w.id; });
+    var key = date || weekendKey();
+    var w = weekend(key);
+    if (w) {
+      forget(w.id);
+      state.weekends = weekendList().filter(function (x) { return x.id !== w.id; });
+    }
+    var sat = movieFor(key);
+    if (sat && sat.id.indexOf("mov_wk_") === 0) {
+      forget(sat.id);
+      state.movieNights = state.movieNights.filter(function (m) { return m.id !== sat.id; });
+    }
     save();
   }
 
-  /* One row per weekend, newest first, carrying whichever of the two halves
-     exist. A film is matched to the Friday it followed, so a Saturday night
-     lands on the same row as that Friday's book and mattresses. */
+  /* One row per weekend, newest first, carrying whichever halves exist. A film
+     is filed under the Friday its Saturday followed, so both evenings read as
+     one weekend — and a Saturday with no Friday written down still gets a row,
+     which is how film history from before this existed still appears. */
   function weekendRows(limit) {
     var rows = {};
     weekendList().forEach(function (w) {
@@ -3482,8 +3560,6 @@ nav.tabs .badge {
     (state.movieNights || []).forEach(function (m) {
       var key = weekendKey(m.date || m.ts);
       if (!rows[key]) rows[key] = { date: key, weekend: null, movie: null };
-      /* Should two films somehow share a weekend, the later one is the one the
-         family will remember. */
       if (!rows[key].movie || m.ts > rows[key].movie.ts) rows[key].movie = m;
     });
     var out = Object.keys(rows).map(function (k) { return rows[k]; })
@@ -4081,7 +4157,8 @@ nav.tabs .badge {
     goalProgress: goalProgress, redeem: redeem,
     recordMovieNight: recordMovieNight, movieNightToday: movieNightToday, isMovieDay: isMovieDay,
     weekend: weekend, weekends: weekendList, saveWeekend: saveWeekend, deleteWeekend: deleteWeekend,
-    weekendRows: weekendRows, weekendKey: weekendKey, isBookDay: isBookDay,
+    weekendRows: weekendRows, weekendKey: weekendKey, satKey: satKey,
+    isWeekendDay: isWeekendDay, movieFor: movieFor,
     bedCount: bedCount, bedsInOrder: bedsInOrder,
     addListItem: addListItem, updateListItem: updateListItem,
     removeListItem: removeListItem, moveListItem: moveListItem,
@@ -5729,12 +5806,10 @@ nav.tabs .badge {
     var winner = S.weekWinner();
     var todays = S.movieNightToday();
     var isDay = S.isMovieDay();
-    // whatever is already shown as tonight's pick should not repeat in history
-    var history = s.movieNights.filter(function (m) {
-      return !todays || m.id !== todays.id;
-    }).slice(0, 3);
-
-    if (!isDay && !history.length && !todays) return "";
+    /* The past films used to be listed here too. The weekend table below shows
+       them beside the Friday they belong to, so this card is now only about
+       tonight: the winner, and their pick. */
+    if (!isDay && !todays) return "";
 
     var body = "";
     if (todays) {
@@ -5747,17 +5822,9 @@ nav.tabs .badge {
       body = '<p class="lead">' + esc(t("movie.noWinner")) + "</p>";
     }
 
-    var past = history.length
-      ? '<div class="section-title" style="margin-top:14px">' + esc(t("movie.history")) + "</div>" +
-        history.map(function (m) {
-          return '<div class="kv"><span class="k">' + esc(U.fmtDate(m.ts)) + "</span><span>" +
-            esc(m.movie) + " · " + esc(nameOf(m.winnerId)) + "</span></div>";
-        }).join("")
-      : "";
-
     return '<div class="card">' +
       '<div class="eyebrow">' + esc(weeklyPrize()) + (isDay ? " · " + esc(t("movie.tonight")) : "") + "</div>" +
-      body + past + "</div>";
+      body + "</div>";
   }
 
   /* The weekly winner's prize is a family decision, so the label is editable
@@ -5787,6 +5854,8 @@ nav.tabs .badge {
     var w = r.weekend, m = r.movie;
     var beds = w ? S.bedsInOrder(w).filter(function (b) { return b.child; }) : [];
 
+    /* Friday first, with the mattresses under it, because that is the evening
+       anyone sleeps there; Saturday's film last. */
     return '<div class="wk-row">' +
       '<div class="row between nowrap">' +
         "<strong>" + esc(t("wk.weekendOf", { d: U.fmtDate(r.date) })) + "</strong>" +
@@ -5795,25 +5864,27 @@ nav.tabs .badge {
           : "") +
       "</div>" +
 
-      '<div class="wk-line"><span class="wk-ic">\u{1F4D6}</span><span class="grow">' +
-        (w && (w.book || w.bookBy)
-          ? (w.book ? "<strong>" + U.trHtml(w, "book") + "</strong>" : "<em>" + esc(t("wk.noBook")) + "</em>") +
-            (w.bookBy && S.child(w.bookBy) ? " · " + U.name(S.child(w.bookBy)) : "")
-          : '<span class="muted">' + esc(t("wk.noBook")) + "</span>") + "</span></div>" +
-
-      '<div class="wk-line"><span class="wk-ic">\u{1F37F}</span><span class="grow">' +
-        (m
-          ? "<strong>" + esc(m.movie) + "</strong>" +
-            (S.child(m.winnerId) ? " · " + U.name(S.child(m.winnerId)) : "")
-          : '<span class="muted">' + esc(t("wk.noFilm")) + "</span>") + "</span></div>" +
+      '<div class="wk-line"><span class="wk-ic">\u{1F3AC}</span><span class="grow">' +
+        '<span class="wk-day">' + esc(t("wk.friFilm")) + "</span> " +
+        (w && w.friFilm
+          ? "<strong>" + U.trHtml(w, "friFilm") + "</strong>" +
+            (S.child(w.friFilmBy) ? " · " + U.name(S.child(w.friFilmBy)) : "")
+          : '<span class="muted">' + esc(t("wk.noFri")) + "</span>") + "</span></div>" +
 
       '<div class="wk-line"><span class="wk-ic">\u{1F6CF}️</span><span class="grow">' +
         (beds.length
           ? '<span class="wk-beds">' + beds.map(function (b) {
               return '<span class="wk-bed" style="--kid:' + S.childColor(b.child) + '">' +
-                '<b>' + b.slot + "</b> " + U.name(b.child) + "</span>";
+                "<b>" + b.slot + "</b> " + U.name(b.child) + "</span>";
             }).join("") + "</span>"
           : '<span class="muted">' + esc(t("wk.noBeds")) + "</span>") + "</span></div>" +
+
+      '<div class="wk-line"><span class="wk-ic">\u{1F37F}</span><span class="grow">' +
+        '<span class="wk-day">' + esc(t("wk.satFilm")) + "</span> " +
+        (m && m.movie
+          ? "<strong>" + esc(m.movie) + "</strong>" +
+            (S.child(m.winnerId) ? " · " + U.name(S.child(m.winnerId)) : "")
+          : '<span class="muted">' + esc(t("wk.noSat")) + "</span>") + "</span></div>" +
     "</div>";
   }
 
@@ -5822,47 +5893,62 @@ nav.tabs .badge {
   var weekendDraft = null;
 
   function weekendDialog(date) {
-    var s = S.get();
+    var s2 = S.get();
     var key = date || S.weekendKey();
     var existing = S.weekend(key);
+    var sat = S.movieFor(key);
     weekendDraft = {
       date: key,
-      bookBy: existing ? existing.bookBy || "" : "",
+      friFilmBy: existing ? existing.friFilmBy || "" : "",
+      satFilmBy: sat ? sat.winnerId || "" : "",
       beds: existing && existing.beds ? S.clone(existing.beds) : {}
     };
     var slots = [];
     for (var i = 1; i <= S.bedCount(); i++) slots.push(i);
 
+    function chooserRow(which, selected) {
+      return '<div class="chips" id="wk' + which + 'Row">' +
+        '<button type="button" class="chip' + (selected ? "" : " on") +
+          '" data-act="p.weekendWho" data-which="' + which + '" data-id="">' +
+          esc(t("wk.pickChild")) + "</button>" +
+        s2.children.map(function (c) {
+          return '<button type="button" class="chip' + (selected === c.id ? " on" : "") +
+            '" data-act="p.weekendWho" data-which="' + which + '" data-id="' + c.id + '">' +
+            U.name(c) + "</button>";
+        }).join("") + "</div>";
+    }
+
     U.modal(t("wk.weekendOf", { d: U.fmtDate(key) }),
       '<form data-act="p.weekendSave" data-date="' + key + '">' +
-        '<div class="field"><span class="field-label">\u{1F4D6} ' + esc(t("wk.bookChooser")) + "</span>" +
-          '<div class="chips" id="wkBookRow">' +
-            '<button type="button" class="chip' + (weekendDraft.bookBy ? "" : " on") +
-              '" data-act="p.weekendBook" data-id="">' + esc(t("wk.pickChild")) + "</button>" +
-            s.children.map(function (c) {
-              return '<button type="button" class="chip' + (weekendDraft.bookBy === c.id ? " on" : "") +
-                '" data-act="p.weekendBook" data-id="' + c.id + '">' + U.name(c) + "</button>";
-            }).join("") + "</div></div>" +
 
-        '<div class="field"><label for="wkBook">' + esc(t("wk.bookName")) + "</label>" +
-          '<input id="wkBook" type="text" value="' + esc(existing ? existing.book || "" : "") + '"></div>' +
+        '<div class="wk-head">\u{1F3AC} ' + esc(t("wk.friFilm")) + "</div>" +
+        '<div class="field"><label for="wkFri">' + esc(t("wk.friName")) + "</label>" +
+          '<input id="wkFri" type="text" value="' + esc(existing ? existing.friFilm || "" : "") + '"></div>' +
+        '<div class="field"><span class="field-label">' + esc(t("wk.friChooser")) + "</span>" +
+          chooserRow("Fri", weekendDraft.friFilmBy) + "</div>" +
 
         '<div class="field"><span class="field-label">\u{1F6CF}️ ' + esc(t("wk.beds")) + "</span>" +
           '<div class="hint mb">' + esc(t("wk.bedsHint")) + "</div>" +
           '<div class="bed-strip"><span>' + esc(t("wk.bedSofa")) + "</span>" +
             '<span class="bed-arrow">→</span><span>' + esc(t("wk.bedTv")) + "</span></div>" +
-          '<div class="stack" id="wkBeds">' + s.children.map(function (c) {
+          '<div class="stack" id="wkBeds">' + s2.children.map(function (c) {
             return '<div class="row tight nowrap">' +
               U.childAvatar(c, 30) + '<span style="min-width:4.5em">' + U.name(c) + "</span>" +
-              '<div class="chips grow" data-child="' + c.id + '">' + slots.map(function (n) {
+              '<div class="chips grow">' + slots.map(function (n) {
                 return '<button type="button" class="chip' +
                   (S.num(weekendDraft.beds[c.id]) === n ? " on" : "") +
                   '" data-act="p.weekendBed" data-id="' + c.id + '" data-slot="' + n + '">' + n + "</button>";
               }).join("") + "</div></div>";
           }).join("") + "</div></div>" +
 
+        '<div class="wk-head">\u{1F37F} ' + esc(t("wk.satFilm")) + "</div>" +
+        '<div class="field"><label for="wkSat">' + esc(t("wk.satName")) + "</label>" +
+          '<input id="wkSat" type="text" value="' + esc(sat ? sat.movie || "" : "") + '"></div>' +
+        '<div class="field"><span class="field-label">' + esc(t("wk.satChooser")) + "</span>" +
+          chooserRow("Sat", weekendDraft.satFilmBy) + "</div>" +
+
         '<button class="btn block" type="submit">' + esc(t("common.save")) + "</button>" +
-        (existing
+        (existing || sat
           ? '<button type="button" class="btn ghost block mt" data-act="p.weekendClear" data-date="' +
             key + '">' + esc(t("wk.clear")) + "</button>"
           : "") +
@@ -5870,10 +5956,11 @@ nav.tabs .badge {
   }
 
   U.on("p.weekend", function (d) { weekendDialog(d.date); });
-  U.on("p.weekendBook", function (d) {
-    weekendDraft.bookBy = d.id || "";
-    U.els("#wkBookRow .chip").forEach(function (b) {
-      b.classList.toggle("on", (b.dataset.id || "") === weekendDraft.bookBy);
+  U.on("p.weekendWho", function (d) {
+    var field = d.which === "Sat" ? "satFilmBy" : "friFilmBy";
+    weekendDraft[field] = d.id || "";
+    U.els("#wk" + d.which + "Row .chip").forEach(function (b) {
+      b.classList.toggle("on", (b.dataset.id || "") === weekendDraft[field]);
     });
   });
   /* Two children cannot share a mattress, so taking one that is already
@@ -5895,9 +5982,11 @@ nav.tabs .badge {
   U.on("p.weekendSave", function (d, form) {
     S.saveWeekend({
       date: d.date,
-      bookBy: weekendDraft.bookBy,
-      book: U.el("#wkBook", form).value.trim(),
+      friFilm: U.el("#wkFri", form).value.trim(),
+      friFilmBy: weekendDraft.friFilmBy,
       beds: weekendDraft.beds,
+      satFilm: U.el("#wkSat", form).value.trim(),
+      satFilmBy: weekendDraft.satFilmBy,
       by: me().id
     });
     U.closeModal();
